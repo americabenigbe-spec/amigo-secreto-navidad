@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🎄 Amigo Secreto Navideño</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+    <!-- Fondo -->
+    <div id="snow-container"></div>
+
+    <!-- ========================= -->
+    <!-- PANEL ADMINISTRADOR -->
+    <!-- ========================= -->
+
+    <section id="admin-view" class="view">
+
+        <div class="container">
+
+            <header class="hero">
+
+                <h1>🎄 Amigo Secreto 🎁</h1>
+
+                <p>
+                    Genera un intercambio navideño y comparte
+                    los enlaces privados con cada participante.
+                </p>
+
+            </header>
+
+            <div class="card">
+
+                <h2>Participantes</h2>
+
+                <p class="hint">
+                    Ingresa un participante por línea.
+                </p>
+
+                <textarea
+                    id="participants"
+                    placeholder="Ana&#10;Carlos&#10;Pedro&#10;Sofía"></textarea>
+
+                <div class="actions">
+
+                    <button id="draw-button">
+                        🎅 Realizar Sorteo
+                    </button>
+
+                    <button id="clear-button" class="secondary">
+                        🗑 Limpiar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="links-section" class="card hidden">
+
+                <h2>🔗 Enlaces generados</h2>
+
+                <p>
+                    Comparte cada enlace con la persona correspondiente.
+                </p>
+
+                <div id="links-container">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- VISTA REVELACIÓN -->
+    <!-- ========================= -->
+
+    <section id="reveal-view" class="view hidden">
+
+        <div class="container">
+
+            <div class="card reveal-card">
+
+                <div class="gift-icon">
+                    🎁
+                </div>
+
+                <h1 id="participant-name">
+                    Participante
+                </h1>
+
+                <p class="message">
+
+                    Tu amigo secreto está listo.
+
+                </p>
+
+                <button id="reveal-button">
+
+                    🎄 Descubrir
+
+                </button>
+
+                <div
+                    id="result-container"
+                    class="result-container hidden">
+
+                    <h2>Te tocó:</h2>
+
+                    <div id="secret-friend">
+
+                    </div>
+
+                    <p class="footer-message">
+                        ¡Feliz Navidad! 🎅
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- LOADER -->
+    <!-- ========================= -->
+
+    <div id="loader" class="loader hidden">
+
+        <div class="spinner"></div>
+
+        <span>
+            Realizando sorteo...
+        </span>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- TOAST -->
+    <!-- ========================= -->
+
+    <div id="toast" class="toast hidden">
+        Copiado al portapapeles
+    </div>
+
+    <!-- ========================= -->
+    <!-- JS -->
+    <!-- ========================= -->
+
+    <script src="./js/storage.js"></script>
+    <script src="./js/draw.js"></script>
+    <script src="./js/links.js"></script>
+    <script src="./js/reveal.js"></script>
+    <script src="./js/app.js"></script>
+
+</body>
+
+</html>
