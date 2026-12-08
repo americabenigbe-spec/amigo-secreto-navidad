@@ -12,17 +12,17 @@
     --secondary: #198754;
     --secondary-hover: #146c43;
 
-    --gold: #ffc107;
+    --gold: #ffd54f;
 
-    --bg-dark: #0f5132;
-    --bg-light: #198754;
+    --bg-dark: #0b3d20;
+    --bg-medium: #14532d;
+    --bg-light: #1b5e20;
 
     --white: #ffffff;
-    --gray: #f4f4f4;
     --text: #333333;
 
     --shadow:
-        0 15px 40px rgba(0, 0, 0, 0.15);
+        0 15px 40px rgba(0, 0, 0, .25);
 
 }
 
@@ -33,10 +33,11 @@ body {
     min-height: 100vh;
 
     background:
-        linear-gradient(
-            135deg,
-            var(--bg-dark),
-            var(--bg-light)
+        radial-gradient(
+            circle at top,
+            var(--bg-light) 0%,
+            var(--bg-medium) 40%,
+            var(--bg-dark) 100%
         );
 
     color: var(--white);
@@ -45,10 +46,12 @@ body {
 
 }
 
+/* ===================== */
+/* CONTENEDOR */
+/* ===================== */
+
 .view {
-
     width: 100%;
-
 }
 
 .container {
@@ -69,23 +72,54 @@ body {
 
     text-align: center;
 
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 
 }
 
 .hero h1 {
 
-    font-size: 3rem;
+    font-size: 3.5rem;
 
-    margin-bottom: 12px;
+    color: white;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 20px var(--gold),
+        0 0 40px var(--gold);
+
+    animation:
+        glow 3s infinite alternate;
 
 }
 
 .hero p {
 
+    margin-top: 15px;
+
     font-size: 1.1rem;
 
     opacity: .95;
+
+}
+
+@keyframes glow {
+
+    from {
+
+        text-shadow:
+            0 0 10px white,
+            0 0 20px var(--gold);
+
+    }
+
+    to {
+
+        text-shadow:
+            0 0 15px white,
+            0 0 35px var(--gold),
+            0 0 60px var(--gold);
+
+    }
 
 }
 
@@ -95,19 +129,27 @@ body {
 
 .card {
 
-    background: white;
+    background:
+        rgba(255,255,255,.96);
+
+    backdrop-filter: blur(10px);
 
     color: var(--text);
 
-    border-radius: 24px;
+    border-radius: 28px;
 
     padding: 30px;
 
     margin-bottom: 25px;
 
-    box-shadow: var(--shadow);
+    border:
+        2px solid rgba(255,255,255,.25);
 
-    animation: fadeIn .4s ease;
+    box-shadow:
+        var(--shadow);
+
+    animation:
+        fadeIn .4s ease;
 
 }
 
@@ -116,25 +158,30 @@ body {
     from {
 
         opacity: 0;
-        transform: translateY(25px);
+
+        transform:
+            translateY(25px);
 
     }
 
     to {
 
         opacity: 1;
-        transform: translateY(0);
+
+        transform:
+            translateY(0);
 
     }
+
 }
 
 /* ===================== */
-/* FORM */
+/* FORMULARIO */
 /* ===================== */
 
 .card h2 {
 
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 
 }
 
@@ -170,17 +217,8 @@ textarea {
 
 textarea:focus {
 
-    border-color: var(--secondary);
-
-}
-
-.actions {
-
-    display: flex;
-
-    gap: 10px;
-
-    margin-top: 18px;
+    border-color:
+        var(--secondary);
 
 }
 
@@ -188,19 +226,29 @@ textarea:focus {
 /* BOTONES */
 /* ===================== */
 
+.actions {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+}
+
 button {
 
     border: none;
 
     cursor: pointer;
 
-    border-radius: 12px;
+    border-radius: 14px;
 
     padding: 14px 18px;
 
     font-size: 15px;
 
-    font-weight: 600;
+    font-weight: 700;
 
     transition: .3s;
 
@@ -210,15 +258,27 @@ button {
 
     flex: 1;
 
-    background: var(--primary);
+    background:
+        linear-gradient(
+            135deg,
+            #d32f2f,
+            #b71c1c
+        );
 
     color: white;
+
+    box-shadow:
+        0 8px 25px rgba(211,47,47,.5);
 
 }
 
 #draw-button:hover {
 
-    background: var(--primary-hover);
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(211,47,47,.7);
 
 }
 
@@ -232,12 +292,12 @@ button {
 
 .secondary:hover {
 
-    background: #dcdcdc;
+    background: #dddddd;
 
 }
 
 /* ===================== */
-/* LINKS */
+/* ENLACES */
 /* ===================== */
 
 #links-container {
@@ -254,19 +314,35 @@ button {
 
 .link-card {
 
-    background: #fafafa;
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f8f8f8
+        );
 
-    border: 1px solid #eaeaea;
+    border-left:
+        6px solid var(--secondary);
 
-    border-radius: 15px;
+    border-radius: 18px;
 
-    padding: 18px;
+    padding: 20px;
+
+    transition: .3s;
+
+}
+
+.link-card:hover {
+
+    transform:
+        translateY(-4px);
 
 }
 
 .link-card h3 {
 
-    color: var(--secondary);
+    color:
+        var(--secondary);
 
     margin-bottom: 8px;
 
@@ -274,15 +350,22 @@ button {
 
 .link-url {
 
-    background: white;
+    background:
+        rgba(25,135,84,.08);
 
-    border: 1px solid #dddddd;
+    border:
+        1px solid rgba(25,135,84,.2);
 
-    padding: 10px;
+    padding: 12px;
 
-    border-radius: 8px;
+    border-radius: 10px;
 
-    word-break: break-all;
+    text-align: center;
+
+    color:
+        var(--secondary);
+
+    font-weight: 600;
 
     margin: 10px 0;
 
@@ -290,7 +373,8 @@ button {
 
 .copy-btn {
 
-    background: var(--secondary);
+    background:
+        var(--secondary);
 
     color: white;
 
@@ -298,12 +382,13 @@ button {
 
 .copy-btn:hover {
 
-    background: var(--secondary-hover);
+    background:
+        var(--secondary-hover);
 
 }
 
 /* ===================== */
-/* REVELAR */
+/* REVELACIÓN */
 /* ===================== */
 
 .reveal-card {
@@ -318,15 +403,36 @@ button {
 
 .gift-icon {
 
-    font-size: 5rem;
+    font-size: 6rem;
 
-    margin-bottom: 15px;
+    animation:
+        floating 3s ease-in-out infinite;
+
+}
+
+@keyframes floating {
+
+    0% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-12px);
+    }
+
+    100% {
+        transform:
+            translateY(0);
+    }
 
 }
 
 #participant-name {
 
-    color: var(--secondary);
+    color:
+        var(--secondary);
 
     margin-bottom: 15px;
 
@@ -342,60 +448,103 @@ button {
 
 #reveal-button {
 
-    background: var(--primary);
+    width: 240px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d32f2f,
+            #b71c1c
+        );
 
     color: white;
 
-    width: 220px;
+    box-shadow:
+        0 8px 25px rgba(211,47,47,.4);
 
 }
 
 #reveal-button:hover {
 
-    background: var(--primary-hover);
+    transform:
+        translateY(-3px);
 
 }
 
 .result-container {
 
-    margin-top: 30px;
+    margin-top: 35px;
 
 }
 
 .result-container h2 {
 
-    color: #666;
+    color: #777;
 
 }
 
 #secret-friend {
 
-    font-size: 3rem;
-
-    color: var(--primary);
+    font-size: 4rem;
 
     font-weight: bold;
 
+    color: var(--primary);
+
     margin: 20px 0;
 
-    animation: bounce 1s ease;
+    text-shadow:
+        0 0 15px rgba(198,40,40,.3);
+
+    animation:
+        bounce 1s ease,
+        glowName 2s infinite alternate;
 
 }
 
 @keyframes bounce {
 
     0% {
-        transform: scale(.5);
+
+        transform:
+            scale(.5);
+
         opacity: 0;
+
     }
 
     70% {
-        transform: scale(1.1);
+
+        transform:
+            scale(1.12);
+
     }
 
     100% {
-        transform: scale(1);
+
+        transform:
+            scale(1);
+
         opacity: 1;
+
+    }
+
+}
+
+@keyframes glowName {
+
+    from {
+
+        text-shadow:
+            0 0 15px rgba(198,40,40,.3);
+
+    }
+
+    to {
+
+        text-shadow:
+            0 0 35px rgba(198,40,40,.8);
+
     }
 
 }
@@ -404,7 +553,8 @@ button {
 
     margin-top: 20px;
 
-    color: var(--secondary);
+    color:
+        var(--secondary);
 
     font-weight: bold;
 
@@ -420,7 +570,8 @@ button {
 
     inset: 0;
 
-    background: rgba(0,0,0,.7);
+    background:
+        rgba(0,0,0,.8);
 
     display: flex;
 
@@ -438,24 +589,30 @@ button {
 
 .spinner {
 
-    width: 60px;
+    width: 65px;
 
-    height: 60px;
+    height: 65px;
 
-    border: 6px solid #eee;
+    border:
+        6px solid rgba(255,255,255,.25);
 
-    border-top: 6px solid white;
+    border-top:
+        6px solid white;
 
     border-radius: 50%;
 
-    animation: spin 1s linear infinite;
+    animation:
+        spin 1s linear infinite;
 
 }
 
 @keyframes spin {
 
     to {
-        transform: rotate(360deg);
+
+        transform:
+            rotate(360deg);
+
     }
 
 }
@@ -472,7 +629,8 @@ button {
 
     right: 30px;
 
-    background: var(--secondary);
+    background:
+        var(--secondary);
 
     color: white;
 
@@ -480,9 +638,10 @@ button {
 
     border-radius: 12px;
 
-    z-index: 999;
+    box-shadow:
+        var(--shadow);
 
-    box-shadow: var(--shadow);
+    z-index: 999;
 
 }
 
@@ -520,7 +679,7 @@ button {
 
     .hero h1 {
 
-        font-size: 2rem;
+        font-size: 2.3rem;
 
     }
 
@@ -532,7 +691,221 @@ button {
 
     #secret-friend {
 
-        font-size: 2.2rem;
+        font-size: 2.5rem;
+
+    }
+
+}
+
+/* ===================== */
+/* NIEVE ANIMADA */
+/* ===================== */
+
+.snowflake {
+
+    position: fixed;
+
+    top: -20px;
+
+    color: white;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    z-index: 1;
+
+    animation:
+        snowfall linear infinite;
+
+}
+
+@keyframes snowfall {
+
+    0% {
+
+        transform:
+            translateY(-10vh)
+            translateX(0);
+
+    }
+
+    25% {
+
+        transform:
+            translateY(25vh)
+            translateX(15px);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(50vh)
+            translateX(-15px);
+
+    }
+
+    75% {
+
+        transform:
+            translateY(75vh)
+            translateX(10px);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            translateX(-10px);
+
+    }
+
+}
+/* ==================================== */
+/* COPOS DE NIEVE NAVIDEÑOS */
+/* ==================================== */
+
+#snow-container {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.snowflake {
+
+    position: fixed;
+
+    top: -20px;
+
+    color: rgba(255,255,255,.9);
+
+    user-select: none;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,.8);
+
+    animation:
+        snowfall linear infinite;
+
+}
+
+@keyframes snowfall {
+
+    0% {
+
+        transform:
+            translateY(-10vh)
+            translateX(0);
+
+    }
+
+    20% {
+
+        transform:
+            translateY(20vh)
+            translateX(10px);
+
+    }
+
+    40% {
+
+        transform:
+            translateY(40vh)
+            translateX(-15px);
+
+    }
+
+    60% {
+
+        transform:
+            translateY(60vh)
+            translateX(12px);
+
+    }
+
+    80% {
+
+        transform:
+            translateY(80vh)
+            translateX(-10px);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            translateX(5px);
+
+    }
+
+}
+/* ===================== */
+/* NIEVE OPTIMIZADA */
+/* ===================== */
+
+.snowflake {
+
+    position: fixed;
+
+    top: -20px;
+
+    color: rgba(255,255,255,.9);
+
+    user-select: none;
+
+    pointer-events: none;
+
+    will-change: transform;
+
+    animation:
+        snowfall linear infinite;
+
+}
+
+@keyframes snowfall {
+
+    from {
+
+        transform:
+            translate3d(
+                0,
+                -10vh,
+                0
+            );
+
+    }
+
+    to {
+
+        transform:
+            translate3d(
+                20px,
+                110vh,
+                0
+            );
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .snowflake {
+
+        text-shadow: none;
 
     }
 
