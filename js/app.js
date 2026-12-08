@@ -252,3 +252,89 @@ function showToast(
     }, 2500);
 
 }
+
+/**
+ * =====================================
+ * NIEVE NAVIDEÑA OPTIMIZADA
+ * =====================================
+ */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        createSnow();
+
+    }
+);
+
+function createSnow() {
+
+    const container =
+        document.getElementById(
+            "snow-container"
+        );
+
+    if (!container) {
+        return;
+    }
+
+    const isMobile =
+        window.innerWidth < 768;
+
+    const totalSnowflakes =
+        isMobile
+            ? 35
+            : 80;
+
+    for (
+        let i = 0;
+        i < totalSnowflakes;
+        i++
+    ) {
+
+        const snowflake =
+            document.createElement(
+                "div"
+            );
+
+        snowflake.className =
+            "snowflake";
+
+        snowflake.textContent =
+            "❄";
+
+        snowflake.style.left =
+            Math.random() * 100 +
+            "%";
+
+        snowflake.style.fontSize =
+            (
+                isMobile
+                    ? 12 + Math.random() * 12
+                    : 12 + Math.random() * 22
+            ) + "px";
+
+        snowflake.style.opacity =
+            0.2 +
+            Math.random() * 0.7;
+
+        snowflake.style.animationDuration =
+            (
+                isMobile
+                    ? 8 + Math.random() * 5
+                    : 6 + Math.random() * 8
+            ) + "s";
+
+        snowflake.style.animationDelay =
+            (
+                Math.random() * 10
+            ) + "s";
+
+        container.appendChild(
+            snowflake
+        );
+
+    }
+
+}
